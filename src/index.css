@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@theme {
+  /* 60-30-10 Gothic Color System */
+  /* 60% Preto (Obsidian / Deep Charcoal Canvas) */
+  --color-obsidian-950: #08060a;
+  --color-obsidian-900: #0f0b12;
+  --color-obsidian-850: #16101a;
+  --color-obsidian-800: #1e1623;
+
+  /* 30% Vinho (Deep Burgundy / Structural Velvet & Frames) */
+  --color-wine-950: #290710;
+  --color-wine-900: #3d0c19;
+  --color-wine-800: #561224;
+  --color-wine-700: #721931;
+  --color-wine-600: #8c233f;
+
+  /* 10% Roxo (Royal Plum / Luminous Violet Accent) */
+  --color-violet-900: #2e1948;
+  --color-violet-700: #58318c;
+  --color-violet-500: #8d5bd6;
+  --color-violet-300: #bfa0f0;
+  --color-violet-200: #dac9f8;
+
+  /* Parchment ink for WCAG AA legibility on dark grounds */
+  --color-parchment-100: #f2e9df;
+  --color-parchment-200: #dfd2c4;
+  --color-parchment-300: #b8a799;
+
+  /* Typography */
+  --font-display: "Pirata One", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-pixel: "Silkscreen", monospace;
+
+  /* Modular 8px Spacing Scale */
+  --spacing-unit: 8px;
+}
+
+:root {
+  --space-1: 0.5rem;   /* 8px */
+  --space-2: 1rem;     /* 16px */
+  --space-3: 1.5rem;   /* 24px */
+  --space-4: 2rem;     /* 32px */
+  --space-6: 3rem;     /* 48px */
+  --space-8: 4rem;     /* 64px */
+  --space-10: 5rem;    /* 80px */
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #08060a;
+  color: #f2e9df;
+  font-family: var(--font-serif);
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  overflow-x: hidden;
+  background-color: #08060a;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.font-serif-body {
+  font-family: var(--font-serif);
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+  font-variant-numeric: tabular-nums;
+}
+
+.pixel-crisp {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Subtle etched print grain inspired by Requiem / Kissing Death posters */
+.etched-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+/* Delicate woven velvet / gothic damask cross-hatch texture */
+.velvet-brocade-texture {
+  background-image:
+    radial-gradient(circle at 12px 12px, rgba(191, 160, 240, 0.08) 1px, transparent 1.3px),
+    radial-gradient(circle at 0px 0px, rgba(140, 35, 63, 0.12) 1px, transparent 1.4px),
+    repeating-linear-gradient(
+      45deg,
+      rgba(223, 210, 196, 0.03) 0px,
+      rgba(223, 210, 196, 0.03) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(223, 210, 196, 0.03) 0px,
+      rgba(223, 210, 196, 0.03) 1px,
+      transparent 1px,
+      transparent 12px
+    );
+  background-size: 24px 24px, 24px 24px, 24px 24px, 24px 24px;
+}
+
+/* Fine antique vignette frame edge echoing printed gothic lithographs */
+.lithograph-vignette {
+  box-shadow:
+    inset 0 0 110px 18px rgba(8, 6, 10, 0.72),
+    inset 0 0 0 1px rgba(223, 210, 196, 0.16),
+    inset 0 0 0 6px rgba(41, 7, 16, 0.48),
+    inset 0 0 0 7px rgba(191, 160, 240, 0.18);
+}
+
+/* Couture stitched button border inside primary hero CTA */
+.stitched-cta {
+  box-shadow:
+    inset 0 0 0 1px rgba(223, 210, 196, 0.34),
+    0 14px 44px -10px rgba(8, 6, 10, 0.94);
+  outline: 1px dashed rgba(191, 160, 240, 0.42);
+  outline-offset: -5px;
+}
+
+/* Embroidered beaded/rosary double frame inspired by The Last Dinner Party & Kissing Death */
+.embroidery-frame {
+  position: relative;
+  border: 1px solid rgba(140, 35, 63, 0.72);
+  box-shadow:
+    inset 0 0 0 4px #290710,
+    inset 0 0 0 5px rgba(191, 160, 240, 0.28),
+    0 24px 64px -24px rgba(0, 0, 0, 0.85);
+}
+
+.embroidery-stitch-line {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(223, 210, 196, 0.42) 0px,
+    rgba(223, 210, 196, 0.42) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  height: 1px;
+}
+
+.embroidery-stitch-wine {
+  background-image: radial-gradient(
+    circle,
+    rgba(191, 160, 240, 0.52) 1.25px,
+    transparent 1.4px
+  );
+  background-size: 8px 4px;
+  background-repeat: repeat-x;
+  height: 4px;
+}
+
+/* Safe area padding for modern phones */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0px, env(safe-area-inset-top));
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes soft-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-soft-enter {
+  animation: soft-fade-in 320ms var(--ease-settle) both;
+}
+
+.animate-gentle-float {
+  animation: gentle-float 4.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft-enter,
+  .animate-gentle-float {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

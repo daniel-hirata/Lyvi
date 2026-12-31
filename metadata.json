@@ -1,0 +1,6 @@
+{
+  "name": "Castelo de Lyvia",
+  "description": "Experiência gótica em pixel art 2D em um castelo medieval com Daniel guiando Lyvia pelas memórias e votos de Feliz Ano Novo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
